@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Directorio de Emprendedores</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f7f7f7; }
+    header { background: #2f855a; color: white; padding: 20px; }
+    nav a { color: white; margin-right: 15px; text-decoration: none; font-weight: bold; }
+    .container { padding: 20px; }
+    .search { margin: 30px 0; }
+    input[type="text"] { width: 100%; padding: 12px; font-size: 16px; }
+    .rubros, .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+    .rubro, .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer; }
+    .card button { background: #2f855a; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; width: 100%; }
+    footer { background: #eee; padding: 15px; text-align: center; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Directorio de Emprendedores</h1>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#rubros">Rubros</a>
+      <a href="#sumate">Sumate</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>  <div class="container">
+    <section class="search">
+      <h2>¿Qué estás buscando?</h2>
+      <input type="text" id="searchInput" placeholder="Ej: mesa, ropa, tortas" />
+    </section><section id="rubros">
+  <h2>Rubros</h2>
+  <div class="rubros">
+    <div class="rubro" data-rubro="muebles">🪑 Muebles</div>
+    <div class="rubro" data-rubro="textil">👕 Textil</div>
+    <div class="rubro" data-rubro="gastronomia">🍰 Gastronomía</div>
+    <div class="rubro" data-rubro="servicios">🛠 Servicios</div>
+  </div>
+</section>
+
+<section>
+  <h2>Emprendedores</h2>
+  <div class="cards">
+    <div class="card" data-rubro="muebles">
+      <h3>Carpintería El Roble</h3>
+      <p>Mesas y muebles a medida</p>
+      <button onclick="window.open('https://wa.me/5492230000000','_blank')">Ver emprendimiento</button>
+    </div>
+
+    <div class="card" data-rubro="gastronomia">
+      <h3>Dulce María</h3>
+      <p>Tortas artesanales</p>
+      <button onclick="window.open('https://instagram.com','_blank')">Ver emprendimiento</button>
+    </div>
+  </div>
+</section>
+
+<section id="sumate">
+  <h2>Sumate al directorio</h2>
+  <p>Completá el formulario y tu emprendimiento será agregado.</p>
+  <a href="https://forms.gle" target="_blank">Formulario de inscripción</a>
+</section>
+
+  </div>  <footer id="contacto">
+    <p>Proyecto comunitario – Directorio de Emprendedores</p>
+  </footer>  <script>
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".card");
+
+    searchInput.addEventListener("keyup", () => {
+      const value = searchInput.value.toLowerCase();
+      cards.forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(value) ? "block" : "none";
+      });
+    });
+
+    document.querySelectorAll(".rubro").forEach(rubro => {
+      rubro.addEventListener("click", () => {
+        const categoria = rubro.dataset.rubro;
+        cards.forEach(card => {
+          card.style.display = card.dataset.rubro === categoria ? "block" : "none";
+        });
+      });
+    });
+  </script></body>
+</html>
